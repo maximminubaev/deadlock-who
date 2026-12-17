@@ -20,7 +20,7 @@
   var SESSION_TTL = 10 * 60 * 1000;
   var STATS_PREFIX = "who_stats_v3_";
   var META_PREFIX = "who_meta_v1_";
-  var SESSION_KEY = "who_session_roster_v4";
+  var SESSION_KEY = "who_session_roster_v5";
   var HERO_KEY = "who_heroes_v1";
   var ROSTER_PREFIX = "who_rosters_v2_";
   var ROSTER_TTL = 24 * 60 * 60 * 1000;
@@ -203,13 +203,15 @@
 
   function metaMode(m) {
     if (!m) return "";
-    var gm = String(m.game_mode || "");
+    var gmRaw = String(m.game_mode || "");
+    var gm = gmRaw.replace(/[\s_]+/g, "").toLowerCase();
     var mm = String(m.match_mode || "");
-    if (gm === "Street Brawl") return "Street Brawl";
+    if (gm === "streetbrawl") return "Street Brawl";
     if (mm === "Ranked") return "Ranked";
     if (mm === "Unranked") return "Normal";
-    if (gm === "Normal") return "Normal";
-    return mm || gm || "";
+    if (gm === "normal") return "Normal";
+    if (gm === "explorenyc") return "Explore NYC";
+    return mm || gmRaw || "";
   }
 
   function metaTime(m) {
