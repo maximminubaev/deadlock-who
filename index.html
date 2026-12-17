@@ -20,7 +20,7 @@
   var SESSION_TTL = 10 * 60 * 1000;
   var STATS_PREFIX = "who_stats_v3_";
   var META_PREFIX = "who_meta_v1_";
-  var SESSION_KEY = "who_session_roster_v2";
+  var SESSION_KEY = "who_session_roster_v3";
   var HERO_KEY = "who_heroes_v1";
   var ROSTER_PREFIX = "who_rosters_v2_";
   var ROSTER_TTL = 24 * 60 * 60 * 1000;
@@ -457,6 +457,8 @@
             k: item.k,
             d: item.d,
             a: item.a,
+            time: item.time,
+            mode: item.mode,
             win: item.win
           };
         }
